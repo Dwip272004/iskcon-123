@@ -357,6 +357,20 @@ export const events: {
       height: 2000,
     },
   },
+  {
+    title: "Gita Jayanti & Mokshada Ekadashi",
+    date: "2026-12-20",
+    category: "Festival",
+    description: "Please join us in reciting the sacred Bhagavad Gita. ISKCON Austin will recite all 18 chapters, beginning at 9:00 AM Central Time.",
+    location: "12012 N Interstate 35, Austin, TX 78753",
+    time: "9:00 AM",
+    flyer: {
+      src: "/hero/gita-jayanti-mobile-poster.webp",
+      alt: "Gita Jayanti and Mokshada Ekadashi at ISKCON Austin, Sunday, December 20, 2026, 9:00 AM CT, at 12012 N Interstate 35, Austin, TX 78753: recitation of all 18 chapters of the Bhagavad Gita",
+      width: 1080,
+      height: 1440,
+    },
+  },
 ] as const;
 
 // Event dates are plain calendar days ("2026-11-08"). Parsing them with a

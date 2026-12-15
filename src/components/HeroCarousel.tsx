@@ -147,14 +147,23 @@ export default function HeroCarousel() {
     imageMobile?: string;
     minimalOverlay?: boolean;
   };
+  const activeIsMinimal = Boolean(activeSlide.minimalOverlay);
   const activeIsMobileMinimal =
-    isMobileViewport && Boolean(activeSlide.minimalOverlay) && Boolean(activeSlide.imageMobile);
+    isMobileViewport && activeIsMinimal && Boolean(activeSlide.imageMobile);
 
+  // The minimal-overlay (flyer) slides are shown with object-contain so
+  // nothing in the artwork gets cropped, which leaves the CTA/directions
+  // row floating in whatever letterbox space is left below the image. On
+  // wide desktop viewports a 1920x800 flyer renders fairly short relative
+  // to the carousel's usual height, so that slide needs extra room for the
+  // CTA row to clear the artwork instead of overlapping it.
   return (
     <section
       className={`relative w-full ${
         activeIsMobileMinimal ? "min-h-[680px]" : "min-h-[600px]"
-      } sm:min-h-[680px] lg:min-h-[740px] overflow-hidden bg-navy touch-pan-y`}
+      } sm:min-h-[680px] ${
+        activeIsMinimal ? "lg:min-h-[800px]" : "lg:min-h-[740px]"
+      } overflow-hidden bg-navy touch-pan-y`}
       aria-roledescription="carousel"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -179,8 +188,16 @@ export default function HeroCarousel() {
           ? s.videoMobile ?? s.video
           : s.video;
 
-        const bgFitClass = useMobileAsset ? "bg-contain bg-top" : "bg-cover bg-center";
-        const fitClass = useMobileAsset ? "object-contain object-top" : "object-cover";
+        // Minimal-overlay slides are a fully designed flyer with the title,
+        // date and address baked into the artwork — never crop them, at any
+        // breakpoint. Ordinary photo slides keep filling the frame.
+        // Always anchor minimal-overlay (flyer) slides to the top, at
+        // every breakpoint — that keeps the artwork flush with the top of
+        // the carousel instead of floating in the middle with an empty
+        // gap above it, and leaves the letterbox space concentrated below
+        // the image for the CTA/directions row.
+        const bgFitClass = isMinimal ? "bg-contain bg-top" : "bg-cover bg-center";
+        const fitClass = isMinimal ? "object-contain object-top" : "object-cover";
 
         return (
           <div
@@ -226,7 +243,11 @@ export default function HeroCarousel() {
               </>
             )}
 
-            <div className="relative h-full flex items-end sm:items-center">
+            <div
+              className={`relative h-full flex ${
+                isMinimal ? "items-end" : "items-end sm:items-center"
+              }`}
+            >
               <div
                 className={`mx-auto max-w-3xl px-4 sm:px-6 text-center text-white w-full ${
                   isMinimal ? "pb-12 sm:pb-20" : "py-24"
