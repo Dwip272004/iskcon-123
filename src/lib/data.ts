@@ -167,6 +167,28 @@ export const heroSlides = [
     ],
   },
   {
+    // This slide's video/poster is itself a fully designed event flyer
+    // (festival name, date, time are baked into the artwork), so the
+    // carousel skips its usual text overlay here — see `minimalOverlay`
+    // below. Venue confirmed by the client (Dec 2026) as the regular
+    // Sunday Programs location, so these are the address-confirmed assets
+    // (12012 N Interstate 35, Austin, TX 78753) and a live "Get directions"
+    // link is shown beneath them, per the client's design notes.
+    key: "gitaJayanti",
+    image: "/hero/gita-jayanti-desktop-poster.webp",
+    video: "/hero/gita-jayanti-desktop.mp4",
+    imageMobile: "/hero/gita-jayanti-mobile-poster.webp",
+    videoMobile: "/hero/gita-jayanti-mobile.mp4",
+    autoplayMs: 8000,
+    minimalOverlay: true,
+    eyebrow: "Annual Celebration",
+    title: "Gita Jayanti & Mokshada Ekadashi",
+    body: "Please join us in reciting the sacred Bhagavad Gita. ISKCON Austin will recite all 18 chapters on Sunday, December 20, 2026, starting at 9:00 AM Central Time.",
+    primaryCta: { label: "See Festival Calendar", href: "/get-involved#events" },
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=12012+N+Interstate+35+Austin+TX+78753",
+  },
+  {
     key: "kirtan",
     image: "/hero/kirtan.jpg",
     eyebrow: "Chant Together",

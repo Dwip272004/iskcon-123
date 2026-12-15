@@ -8,6 +8,7 @@ import {
 } from "@/components/ui";
 import { CornerFrame, OrnamentDivider } from "@/components/ornaments";
 import HeroCarousel from "@/components/HeroCarousel";
+import GitaJayantiBanner from "@/components/GitaJayantiBanner";
 import LocationCards from "@/components/LocationCards";
 import JoinCourseBanner from "@/components/JoinCourseBanner";
 import FlyerViewer from "@/components/FlyerViewer";
@@ -26,6 +27,7 @@ export default function HomePage() {
   return (
     <div>
       <HeroCarousel />
+      <GitaJayantiBanner />
 
       {/* Weekly schedule cards */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
