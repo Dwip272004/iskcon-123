@@ -5,45 +5,36 @@ import Image from "next/image";
 
 // Turn the entry flyer on/off. To run it for a new event: drop the new
 // poster into /public/splash/, update FLYER below, and set this to true.
-const SPLASH_ENABLED = false;
+const SPLASH_ENABLED = true;
 
 const FLYER = {
-  src: "/splash/radha-ashtami-2026.png",
-  alt: "Celebrate Divine Joy at ISKCON Austin — Shri Radha Ashtami Festival, Srimati Radha Rani's Appearance Day, on Saturday, September 19, 2026: kirtan 11:00–11:30 AM, glorification of Srimati Radha Rani 11:40 AM–12:30 PM, arati at 12:30 PM, followed by a feast",
-  width: 768,
-  height: 1365,
+  src: "/splash/gita-jayanti-poster.webp",
+  alt: "Geeta Jayanti \u2014 Celebrating the Divine Message of the Bhagavad Gita, at ISKCON Austin. Sunday, December 20, 2026, 9:00 AM, at 12012 N Interstate 35, Austin, TX. Scan to RSVP.",
+  width: 1055,
+  height: 1491,
 };
 
+const AUTO_DISMISS_MS = 6000;
+
 /**
- * Full-screen entry splash announcing upcoming festivals. Shown once per
- * browser session (tracked in sessionStorage) — visitors click anywhere in
- * the surrounding area to dismiss it and reach the site underneath.
+ * Full-screen entry splash announcing the Gita Jayanti festival. Shown on
+ * every visit (not gated by sessionStorage/localStorage) \u2014 visitors can
+ * click/tap anywhere to dismiss it immediately, and it also auto-dismisses
+ * on its own after a few seconds as a fallback.
  */
 export default function FestivalSplash() {
   return SPLASH_ENABLED ? <Splash /> : null;
 }
 
 function Splash() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    try {
-      const dismissed = sessionStorage.getItem("iskcon-festival-splash-dismissed");
-      if (!dismissed) setVisible(true);
-    } catch {
-      // sessionStorage unavailable (private browsing, etc.) — just show it.
-      setVisible(true);
-    }
+    const timer = setTimeout(() => setVisible(false), AUTO_DISMISS_MS);
+    return () => clearTimeout(timer);
   }, []);
 
-  const dismiss = () => {
-    try {
-      sessionStorage.setItem("iskcon-festival-splash-dismissed", "1");
-    } catch {
-      // ignore
-    }
-    setVisible(false);
-  };
+  const dismiss = () => setVisible(false);
 
   if (!visible) return null;
 
@@ -58,7 +49,7 @@ function Splash() {
         if (e.key === "Enter" || e.key === " ") dismiss();
       }}
     >
-      {/* Widths are capped against the viewport height too — this poster is
+      {/* Widths are capped against the viewport height too \u2014 this poster is
           tall, so on short screens the height is what limits it, not the width. */}
       <div className="relative w-full max-w-[min(24rem,44vh)] sm:max-w-[min(32rem,44vh)] text-center">
         <div className="relative w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10">

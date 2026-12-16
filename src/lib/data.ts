@@ -365,10 +365,10 @@ export const events: {
     location: "12012 N Interstate 35, Austin, TX 78753",
     time: "9:00 AM",
     flyer: {
-      src: "/hero/gita-jayanti-mobile-poster.webp",
-      alt: "Gita Jayanti and Mokshada Ekadashi at ISKCON Austin, Sunday, December 20, 2026, 9:00 AM CT, at 12012 N Interstate 35, Austin, TX 78753: recitation of all 18 chapters of the Bhagavad Gita",
-      width: 1080,
-      height: 1440,
+      src: "/events/gita-jayanti-flyer.jpg",
+      alt: "Geeta Jayanti \u2014 Celebrating the Divine Message of the Bhagavad Gita, at ISKCON Austin. Sunday, December 20, 2026, 9:00 AM, at 12012 N Interstate 35, Austin, TX. Scan to RSVP.",
+      width: 1055,
+      height: 1491,
     },
   },
 ] as const;
